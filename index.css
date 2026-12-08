@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap');
+@tailwind base; @tailwind components; @tailwind utilities;
+body { background: radial-gradient(1200px 600px at 20% -10%, #0f4a3a, #06241c 60%); color: #e8f3ee; font-family: Manrope, system-ui, sans-serif; min-height: 100vh; }
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.text-gold { color: #e7cf9b; }
+.glass { background: rgba(255,255,255,.05); border: 1px solid rgba(231,207,155,.18); border-radius: 20px; backdrop-filter: blur(12px); }
+.inp { width: 100%; padding: .65rem .9rem; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid rgba(231,207,155,.2); color: inherit; }
+.inp:focus, button:focus-visible { outline: 2px solid #e7cf9b; outline-offset: 2px; }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: 12px; background: linear-gradient(135deg,#f0dca8,#c9a45c); color: #06241c; font-weight: 600; }
+.btn:disabled { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.cell { aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 600; transition: transform .2s, box-shadow .2s; }
+.cell-empty { border: 1px solid rgba(231,207,155,.22); color: rgba(231,207,155,.5); background: transparent; }
+.cell-reg { background: rgba(231,207,155,.22); border: 1px solid #e7cf9b; color: #f3e4bf; }
+.cell-done { background: #0f9d6b; border: 1px solid #5be0a8; color: #fff; }
+.cell-sel { box-shadow: 0 0 0 2px #e7cf9b; }
+.cell:hover { transform: translateY(-1px); }
+.cell-pop { animation: pop .9s ease-out; }
+.cell-dup { animation: shake .5s 3; border-color: #f87171 !important; background: rgba(248,113,113,.3) !important; }
+.gold-glow { box-shadow: 0 0 60px rgba(231,207,155,.35); }
+.win { animation: pop 1.2s ease-out; box-shadow: 0 0 120px rgba(231,207,155,.5); }
+@keyframes pop { 0% { transform: scale(.6); box-shadow: 0 0 0 0 rgba(91,224,168,.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); box-shadow: 0 0 0 14px rgba(91,224,168,0); } }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .cell-pop, .cell-dup, .win { animation: none !important; } }
